@@ -122,7 +122,7 @@ pip install -r requirements.txt
 
 ## Results & Pretrained Checkpoints
 
-The full training archive (`Brain_Tumor_SSLA_Results.zip`, ~800 MB including checkpoints and splits) is hosted under **[GitHub Releases](https://github.com/singamhemanthveerakumar/computervision/releases)** rather than Git history (Git enforces a 100 MB per-file limit).
+The full training archive (`Brain_Tumor_SSLA_Results.zip`, ~800 MB including checkpoints and splits) is hosted under **[Release `v1.0.0`](https://github.com/singamhemanthveerakumar/computervision/releases/tag/v1.0.0)** rather than Git history (Git enforces a 100 MB per-file limit).
 
 | Metric | Value |
 | --- | --- |
