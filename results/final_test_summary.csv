@@ -1,0 +1,2 @@
+Test_Classification_Accuracy,Mean_Dice_tumor_only,Mean_IoU_tumor_only,NoTumor_FalsePositive_Rate,Total_Test_Samples
+0.99,0.8591029932886832,0.791688854455241,0.007142857142857143,1000

@@ -122,15 +122,30 @@ pip install -r requirements.txt
 
 ## Results & Pretrained Checkpoints
 
-The full training archive (**[Brain_Tumor_SSLA_Results.zip — 798.6 MB](https://github.com/singamhemanthveerakumar/computervision/releases/download/v1.0.0/Brain_Tumor_SSLA_Results.zip)**, including checkpoints and splits) is hosted under **[Release `v1.0.0`](https://github.com/singamhemanthveerakumar/computervision/releases/tag/v1.0.0)** rather than Git history (Git enforces a 100 MB per-file limit).
+Evaluated on the **official BRISC 2025 test split (`1,000` MRI slices)** using the best validation-loss checkpoint (`best_pipeline_model.pth`, **epoch `71`** of `200`, `10.43` hours total training on GPU).
 
 | Metric | Value |
 | --- | --- |
-| Test Classification Accuracy | _Add from `final_test_summary.csv`_ |
-| Mean Dice (tumor only) | _Add from `final_test_summary.csv`_ |
-| Mean IoU (tumor only) | _Add from `final_test_summary.csv`_ |
-| No-Tumor False Positive Rate | _Add from `final_test_summary.csv`_ |
-| Total Test Samples | _Add from `final_test_summary.csv`_ |
+| **Test Classification Accuracy** | **`99.00%`** (`0.9900`) |
+| **Mean Dice (tumor only)** | **`0.8591`** (`85.91%`) |
+| **Mean IoU (tumor only)** | **`0.7917`** (`79.17%`) |
+| **No-Tumor False Positive Rate** | **`0.71%`** (`0.0071`) |
+| **Total Test Samples** | **`1,000`** |
+| **Best Validation Checkpoint** | **Epoch `71`** (`val_loss = 0.7819`, `val_acc = 98.93%`) |
+
+### Training Curves (`200` Epochs)
+
+![Training and validation loss and accuracy curves](results/training_curves.svg)
+
+> Validation loss reached its minimum at **epoch 71** (`0.7819`, `98.93%` val accuracy) and then gradually diverged upward as training loss approached `0.17` (`100%` train accuracy) — making `best_pipeline_model.pth` (selected strictly by val loss) the evaluated checkpoint.
+
+### Sample Test Predictions (`Input | Ground Truth | Prediction`)
+
+| Meningioma (class `1` → `1`) | Pituitary (class `2` → `2`) | No Tumor (class `3` → `3`) |
+| :---: | :---: | :---: |
+| ![Meningioma sample](results/preview_0_true_1_pred_1.png) | ![Pituitary sample](results/preview_1_true_2_pred_2.png) | ![No tumor sample](results/preview_3_true_3_pred_3.png) |
+
+The full training archive (**[Brain_Tumor_SSLA_Results.zip — 798.6 MB](https://github.com/singamhemanthveerakumar/computervision/releases/download/v1.0.0/Brain_Tumor_SSLA_Results.zip)**, including all checkpoints and exact CSV splits) is hosted under **[Release `v1.0.0`](https://github.com/singamhemanthveerakumar/computervision/releases/tag/v1.0.0)** rather than Git history (Git enforces a 100 MB per-file limit).
 
 ---
 
@@ -139,6 +154,11 @@ The full training archive (**[Brain_Tumor_SSLA_Results.zip — 798.6 MB](https:/
 ```text
 .
 ├── train_brain_tumor_ssla.py   # End-to-end training, resume, and evaluation script
+├── results/
+│   ├── final_test_summary.csv  # Test-set classification & segmentation metrics
+│   ├── training_metrics.csv    # Per-epoch train/val history (200 epochs)
+│   ├── training_curves.svg     # Loss & accuracy plot highlighting best epoch 71
+│   └── preview_*.png           # 8 side-by-side test predictions
 ├── requirements.txt            # Core Python dependencies
 ├── .gitignore                  # Excludes checkpoints (*.pth) and large archives (*.zip)
 └── README.md
